@@ -8,6 +8,7 @@ import yaml
 from .adapters import ADAPTERS
 from .filters import keep
 from .notify import notify
+from .notion import add_to_notion
 from .store import Store
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -35,6 +36,7 @@ def main() -> None:
             continue
         log.info("%s: fetched=%d kept=%d new=%d", t["name"], len(jobs), len(kept), len(new))
         notify(new)
+        add_to_notion(new)
         time.sleep(2)
 
 
