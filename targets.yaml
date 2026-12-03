@@ -1,0 +1,43 @@
+targets:
+  - name: IFS
+    platform: smartrecruiters
+    company_id: IFS1
+    country: lk
+  - name: Canonical
+    platform: greenhouse
+    board: canonical
+    location_include: 'worldwide|apac|asia|sri lanka'
+  - name: iLabs
+    platform: manatal
+    slug: ilabs
+  - name: 99x
+    platform: 99x
+    location: sri-lanka
+  - name: LSEG
+    platform: workday
+    host: lseg.wd3.myworkdayjobs.com
+    tenant: lseg
+    site: Careers
+    search: Sri Lanka
+  - name: Sysco LABS
+    platform: workday
+    host: wd5.myworkdaysite.com
+    tenant: sysco
+    site: syscocareers
+    url_base: https://wd5.myworkdaysite.com/recruiting/sysco/syscocareers
+    search: Sri Lanka
+    location_include: 'sri lanka'   # drops location-less global talent-pool postings
+  - name: TA Associates portfolio
+    platform: getro
+    network_id: 4415
+    query: Sri Lanka
+    exclude_orgs: [ifs]        # IFS is already scraped via SmartRecruiters
+  - name: Cambio
+    platform: teamtailor
+    subdomain: cambio
+  - name: Remotive
+    platform: remotive
+    categories: [devops, software-dev]
+    location_include: 'worldwide|asia|sri lanka|apac'
+    exclude_senior: true
+  # Axiata Digital Labs: Manatal slug 'axiata-digital-labs' returned 404 on 2026-12-03; re-check.

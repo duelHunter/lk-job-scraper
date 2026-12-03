@@ -1,0 +1,53 @@
+import json
+import pathlib
+
+from scraper.adapters.getro import GetroAdapter
+from scraper.adapters.manatal import ManatalAdapter
+from scraper.adapters.n99x import N99xAdapter
+from scraper.adapters.remotive import RemotiveAdapter
+from scraper.adapters.teamtailor import TeamtailorAdapter
+from scraper.adapters.workday import WorkdayAdapter
+
+FX = pathlib.Path(__file__).parent / "fixtures"
+text = lambda n: (FX / n).read_text(encoding="utf8")
+
+
+def test_manatal():
+    jobs = ManatalAdapter.parse(text("manatal.html"), {"slug": "ilabs", "name": "iLabs"})
+    assert jobs and all(j.title and j.url.startswith("https://www.careers-page.com/ilabs/job/") for j in jobs)
+    assert len({j.external_id for j in jobs}) == len(jobs)
+
+
+def test_99x():
+    jobs = N99xAdapter.parse(text("99x.html"), {})
+    assert any("DevOps" in j.title for j in jobs)
+    assert all(j.location == "Sri Lanka" for j in jobs)
+
+
+def test_workday():
+    jobs = WorkdayAdapter.parse(json.loads(text("workday.json")),
+                                {"host": "lseg.wd3.myworkdayjobs.com", "tenant": "lseg", "site": "Careers", "name": "LSEG"})
+    assert jobs and jobs[0].url.startswith("https://lseg.wd3.myworkdayjobs.com/Careers/job/")
+
+
+def test_getro_excludes_org():
+    d = json.loads(text("getro.json"))["results"]
+    t = {"network_id": 4415, "exclude_orgs": ["ifs"]}
+    assert len(GetroAdapter.parse(d, {"network_id": 4415})) > len(GetroAdapter.parse(d, t))
+
+
+def test_remotive():
+    jobs = RemotiveAdapter.parse(json.loads(text("remotive.json")))
+    assert jobs and jobs[0].source == "remotive"
+
+
+def test_teamtailor():
+    jobs = TeamtailorAdapter.parse(text("teamtailor.html"), {"subdomain": "cambio", "name": "Cambio"})
+    assert jobs and jobs[0].title
+
+
+def test_workday_url_base():
+    d = {"jobPostings": [{"title": "Software Engineer", "externalPath": "/job/X/Se_R1", "locationsText": "Sysco LABS - Sri Lanka", "bulletFields": ["R1"]}]}
+    t = {"host": "wd5.myworkdaysite.com", "tenant": "sysco", "site": "syscocareers",
+         "url_base": "https://wd5.myworkdaysite.com/recruiting/sysco/syscocareers"}
+    assert WorkdayAdapter.parse(d, t)[0].url == "https://wd5.myworkdaysite.com/recruiting/sysco/syscocareers/job/X/Se_R1"

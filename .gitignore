@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+
+Sri Lanka Tech Career Pages (Scraper Targets).xlsx

@@ -1,0 +1,19 @@
+from .getro import GetroAdapter
+from .greenhouse import GreenhouseAdapter
+from .manatal import ManatalAdapter
+from .n99x import N99xAdapter
+from .remotive import RemotiveAdapter
+from .smartrecruiters import SmartRecruitersAdapter
+from .teamtailor import TeamtailorAdapter
+from .workday import WorkdayAdapter
+
+ADAPTERS = {
+    "smartrecruiters": SmartRecruitersAdapter(),
+    "greenhouse": GreenhouseAdapter(),
+    "manatal": ManatalAdapter(),
+    "getro": GetroAdapter(),
+    "workday": WorkdayAdapter(),
+    "99x": N99xAdapter(),
+    "remotive": RemotiveAdapter(),
+    "teamtailor": TeamtailorAdapter(),
+}
