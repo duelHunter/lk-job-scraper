@@ -27,6 +27,26 @@ targets:
     url_base: https://wd5.myworkdaysite.com/recruiting/sysco/syscocareers
     search: Sri Lanka
     location_include: 'sri lanka'   # drops location-less global talent-pool postings
+  - name: Thomson Reuters
+    platform: workday
+    host: thomsonreuters.wd5.myworkdayjobs.com
+    tenant: thomsonreuters
+    site: External_Career_Site
+    search: Sri Lanka          # results carry no location text; the search term does the filtering
+  - name: Mastercard
+    platform: workday
+    host: mastercard.wd1.myworkdayjobs.com
+    tenant: mastercard
+    site: CorporateCareers
+    search: Sri Lanka
+    location_include: 'sri lanka'
+  - name: InTalent Asia
+    platform: manatal
+    slug: intalentasia
+  - name: Grubtech (Hub71 board)
+    platform: getro
+    network_id: 9266
+    query: Grubtech
   - name: TA Associates portfolio
     platform: getro
     network_id: 4415

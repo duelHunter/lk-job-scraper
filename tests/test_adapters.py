@@ -51,3 +51,9 @@ def test_workday_url_base():
     t = {"host": "wd5.myworkdaysite.com", "tenant": "sysco", "site": "syscocareers",
          "url_base": "https://wd5.myworkdaysite.com/recruiting/sysco/syscocareers"}
     assert WorkdayAdapter.parse(d, t)[0].url == "https://wd5.myworkdaysite.com/recruiting/sysco/syscocareers/job/X/Se_R1"
+
+
+def test_manatal_title_strips_icon_tags():
+    html = ('<li class="media"><a href="/x/job/A1" class="t"><h5 lang="en">  Head of Ops\n'
+            '<i class="fas fa-bookmark"></i>\n</h5></a></li>')
+    assert ManatalAdapter.parse(html, {"slug": "x"})[0].title == "Head of Ops"

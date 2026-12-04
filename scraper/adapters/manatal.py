@@ -28,7 +28,7 @@ class ManatalAdapter:
             out.append(Job(
                 source=f"manatal:{slug}",
                 external_id=m["id"],
-                title=htmllib.unescape(" ".join(m["title"].split())),
+                title=htmllib.unescape(" ".join(re.sub(r"<[^>]+>", " ", m["title"]).split())),
                 company=target.get("name", slug),
                 location=htmllib.unescape(loc["loc"].strip()) if loc else "",
                 url=f"https://www.careers-page.com/{slug}/job/{m['id']}",
