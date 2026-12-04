@@ -57,3 +57,29 @@ def test_manatal_title_strips_icon_tags():
     html = ('<li class="media"><a href="/x/job/A1" class="t"><h5 lang="en">  Head of Ops\n'
             '<i class="fas fa-bookmark"></i>\n</h5></a></li>')
     assert ManatalAdapter.parse(html, {"slug": "x"})[0].title == "Head of Ops"
+
+
+from scraper.adapters.pagewatch import PageWatchAdapter
+from scraper.adapters.rooster import RoosterAdapter
+
+INOVA = {"name": "Inova", "url": "https://x", "section_start": "Available Positions",
+         "section_end": "Quick Links", "empty_text": "No available positions"}
+
+
+def test_rooster():
+    jobs = RoosterAdapter.parse(text("rooster.html"), {"company_id": 14427, "name": "Tiqri"})
+    assert jobs and jobs[0].url.startswith("https://rooster.jobs/jobs/")
+    assert any("Sri Lanka" in j.location for j in jobs)
+
+
+def test_pagewatch_empty_then_changed():
+    assert PageWatchAdapter.parse(text("inova.html"), INOVA) == []
+    changed = text("inova.html").replace("No available positions at the moment.", "Software Engineer - Apply now")
+    jobs = PageWatchAdapter.parse(changed, INOVA)
+    assert len(jobs) == 1 and "positions may be open" in jobs[0].title
+
+
+def test_pagewatch_layout_change_raises():
+    import pytest
+    with pytest.raises(ValueError):
+        PageWatchAdapter.parse("<html>nothing here</html>", INOVA)

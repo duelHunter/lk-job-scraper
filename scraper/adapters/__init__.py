@@ -2,7 +2,9 @@ from .getro import GetroAdapter
 from .greenhouse import GreenhouseAdapter
 from .manatal import ManatalAdapter
 from .n99x import N99xAdapter
+from .pagewatch import PageWatchAdapter
 from .remotive import RemotiveAdapter
+from .rooster import RoosterAdapter
 from .smartrecruiters import SmartRecruitersAdapter
 from .teamtailor import TeamtailorAdapter
 from .workday import WorkdayAdapter
@@ -16,4 +18,6 @@ ADAPTERS = {
     "99x": N99xAdapter(),
     "remotive": RemotiveAdapter(),
     "teamtailor": TeamtailorAdapter(),
+    "rooster": RoosterAdapter(),
+    "pagewatch": PageWatchAdapter(),
 }

@@ -25,7 +25,7 @@ def main() -> None:
         except Exception:
             log.exception("adapter failed for %s", t.get("name"))
             continue
-        kept = [j for j in jobs if keep(j.title, t.get("exclude_senior", False))]
+        kept = jobs if t.get("skip_keyword_filter") else [j for j in jobs if keep(j.title, t.get("exclude_senior", False))]
         if t.get("location_include"):
             loc = re.compile(t["location_include"], re.I)
             kept = [j for j in kept if loc.search(j.location)]

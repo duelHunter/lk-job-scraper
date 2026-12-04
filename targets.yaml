@@ -47,6 +47,17 @@ targets:
     platform: getro
     network_id: 9266
     query: Grubtech
+  - name: Tiqri
+    platform: rooster
+    company_id: 14427
+    location_include: 'sri lanka'    # drops its overseas (e.g. Riyadh) postings
+  - name: Inova IT Systems
+    platform: pagewatch              # no job list to parse; alerts when the page stops saying "No available positions"
+    url: https://www.inovaitsys.com/careers
+    section_start: Available Positions
+    section_end: Quick Links
+    empty_text: No available positions
+    skip_keyword_filter: true
   - name: TA Associates portfolio
     platform: getro
     network_id: 4415
