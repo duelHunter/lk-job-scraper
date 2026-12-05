@@ -15,6 +15,18 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("scraper")
 
 
+class _RedactSecrets(logging.Filter):
+    """httpx logs full request URLs; Telegram puts the bot token in the URL path."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        record.msg = re.sub(r"/bot[^/\s]+/", "/bot***/", record.getMessage())
+        record.args = ()
+        return True
+
+
+logging.getLogger("httpx").addFilter(_RedactSecrets())
+
+
 def main() -> None:
     root = pathlib.Path(__file__).resolve().parent.parent
     targets = yaml.safe_load((root / "targets.yaml").read_text())["targets"]

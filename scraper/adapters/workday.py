@@ -1,6 +1,11 @@
+import logging
+import time
+
 from curl_cffi import requests as cffi  # Workday 429s Python's default TLS fingerprint
 
 from ..models import Job
+
+log = logging.getLogger("scraper")
 
 
 class WorkdayAdapter:
@@ -11,9 +16,11 @@ class WorkdayAdapter:
         base = f"https://{target['host']}/wday/cxs/{target['tenant']}/{target['site']}/jobs"
         jobs, offset = [], 0
         while True:
+            t0 = time.monotonic()
             r = cffi.post(base, impersonate="chrome", timeout=30,
                           json={"appliedFacets": {}, "limit": 20, "offset": offset,
                                 "searchText": target.get("search", "Sri Lanka")})
+            log.info("HTTP POST %s offset=%d -> %s (%.2fs)", base, offset, r.status_code, time.monotonic() - t0)
             r.raise_for_status()
             data = r.json()
             jobs += self.parse(data, target)
