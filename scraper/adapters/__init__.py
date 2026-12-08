@@ -3,6 +3,7 @@ from .greenhouse import GreenhouseAdapter
 from .lever import LeverAdapter
 from .manatal import ManatalAdapter
 from .n99x import N99xAdapter
+from .nable import NableAdapter
 from .pagewatch import PageWatchAdapter
 from .remotive import RemotiveAdapter
 from .rooster import RoosterAdapter
@@ -24,4 +25,5 @@ ADAPTERS = {
     "pagewatch": PageWatchAdapter(),
     "lever": LeverAdapter(),
     "rootcode": RootcodeAdapter(),
+    "nable": NableAdapter(),
 }

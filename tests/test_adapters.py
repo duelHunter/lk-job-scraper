@@ -100,6 +100,13 @@ def test_rootcode():
     assert intern.url == "https://rootcode.ai/careers/intern-software-engineer-fullstack-1206830"
 
 
+def test_nable():
+    from scraper.adapters.nable import NableAdapter
+    jobs = NableAdapter.parse(text("nable.html"), {"name": "N-able"})
+    assert len(jobs) == 2 and all(j.title and j.location == "Colombo Sri-Lanka" for j in jobs)
+    assert all(j.url == f"https://www.n-able.biz/careers/#job-{j.external_id}" for j in jobs)
+
+
 def test_new_source_sends_current_matches(monkeypatch):
     from scraper import __main__ as app
     from scraper.adapters.lever import LeverAdapter
