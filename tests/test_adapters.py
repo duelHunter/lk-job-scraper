@@ -92,6 +92,14 @@ def test_lever():
     assert all(len(j.posted_at) == 10 for j in jobs)
 
 
+def test_rootcode():
+    from scraper.adapters.rootcode import RootcodeAdapter
+    jobs = RootcodeAdapter.parse(json.loads(text("rootcode.json")), {"name": "Rootcode"})
+    intern = next(j for j in jobs if j.external_id == "1206830")
+    assert intern.location == "Colombo, Sri Lanka"
+    assert intern.url == "https://rootcode.ai/careers/intern-software-engineer-fullstack-1206830"
+
+
 def test_new_source_sends_current_matches(monkeypatch):
     from scraper import __main__ as app
     from scraper.adapters.lever import LeverAdapter

@@ -1,6 +1,7 @@
 import logging
 import os
 import time
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
@@ -11,6 +12,7 @@ log = logging.getLogger("scraper")
 API = "https://api.notion.com/v1"
 VERSION = "2022-06-28"
 LIMIT = 2000  # Notion's max length for a single rich_text / title chunk
+SL_TIME = timezone(timedelta(hours=5, minutes=30))  # Actions runners are on UTC
 
 
 def _text(value: str | None) -> list[dict]:
@@ -38,6 +40,7 @@ def _page(job: Job, db_id: str, title_prop: str, cols: dict[str, str]) -> dict:
         "Posted": {"rich_text": _text(job.posted_at)},
         "Link": {"url": job.url},
         "Status": {"select": {"name": "New"}},
+        "time_stamp": {"rich_text": _text(datetime.now(SL_TIME).strftime("%Y-%m-%d %H:%M"))},
     }
     properties = {title_prop: {"title": _text(job.title)}}
     for name, value in fields.items():
@@ -52,7 +55,7 @@ def add_to_notion(jobs: list[Job]) -> None:
 
     Needs NOTION_TOKEN and NOTION_DATABASE_ID. Database columns expected:
     a title column plus Company, Location, Source, Posted (text), Link (URL),
-    Status (select). Never raises: a Notion problem must not stop the run.
+    Status (select), time_stamp (text, when the row was added). Never raises: a Notion problem must not stop the run.
     """
     token, db_id = os.environ.get("NOTION_TOKEN"), os.environ.get("NOTION_DATABASE_ID")
     if not (token and db_id and jobs):

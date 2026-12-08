@@ -6,6 +6,7 @@ from .n99x import N99xAdapter
 from .pagewatch import PageWatchAdapter
 from .remotive import RemotiveAdapter
 from .rooster import RoosterAdapter
+from .rootcode import RootcodeAdapter
 from .smartrecruiters import SmartRecruitersAdapter
 from .teamtailor import TeamtailorAdapter
 from .workday import WorkdayAdapter
@@ -22,4 +23,5 @@ ADAPTERS = {
     "rooster": RoosterAdapter(),
     "pagewatch": PageWatchAdapter(),
     "lever": LeverAdapter(),
+    "rootcode": RootcodeAdapter(),
 }
