@@ -29,6 +29,3 @@ class Store:
                 new.append(j)
         self.db.commit()
         return new
-
-    def is_seeded(self, source: str) -> bool:
-        return self.db.execute("SELECT 1 FROM jobs WHERE source=? LIMIT 1", (source,)).fetchone() is not None

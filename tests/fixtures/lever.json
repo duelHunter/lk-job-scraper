@@ -1,0 +1,47 @@
+[
+ {
+  "id": "36227862-3075-49b8-8e26-ec98dc509713",
+  "text": "Accountant",
+  "categories": {
+   "commitment": "Full Time",
+   "location": "Colombo",
+   "team": "Other",
+   "allLocations": [
+    "Colombo"
+   ]
+  },
+  "country": "LK",
+  "createdAt": 1794803171410,
+  "hostedUrl": "https://jobs.lever.co/dijital-team-pty-ltd/36227862-3075-49b8-8e26-ec98dc509713"
+ },
+ {
+  "id": "f4b9fe7a-9929-4415-a32f-76cb2458f945",
+  "text": "DevOps Engineer",
+  "categories": {
+   "commitment": "Full Time",
+   "location": "Colombo",
+   "team": "IT",
+   "allLocations": [
+    "Colombo"
+   ]
+  },
+  "country": "LK",
+  "createdAt": 1796699413845,
+  "hostedUrl": "https://jobs.lever.co/dijital-team-pty-ltd/f4b9fe7a-9929-4415-a32f-76cb2458f945"
+ },
+ {
+  "id": "517c69d3-b798-4157-b504-6bcd076c2ea6",
+  "text": "Level 3 Azure Cloud Engineer",
+  "categories": {
+   "commitment": "Full Time",
+   "location": "Colombo",
+   "team": "IT",
+   "allLocations": [
+    "Colombo"
+   ]
+  },
+  "country": "LK",
+  "createdAt": 1788781919009,
+  "hostedUrl": "https://jobs.lever.co/dijital-team-pty-ltd/517c69d3-b798-4157-b504-6bcd076c2ea6"
+ }
+]

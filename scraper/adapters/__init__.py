@@ -1,5 +1,6 @@
 from .getro import GetroAdapter
 from .greenhouse import GreenhouseAdapter
+from .lever import LeverAdapter
 from .manatal import ManatalAdapter
 from .n99x import N99xAdapter
 from .pagewatch import PageWatchAdapter
@@ -20,4 +21,5 @@ ADAPTERS = {
     "teamtailor": TeamtailorAdapter(),
     "rooster": RoosterAdapter(),
     "pagewatch": PageWatchAdapter(),
+    "lever": LeverAdapter(),
 }

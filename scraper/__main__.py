@@ -41,11 +41,7 @@ def main() -> None:
         if t.get("location_include"):
             loc = re.compile(t["location_include"], re.I)
             kept = [j for j in kept if loc.search(j.location)]
-        first_run = bool(kept) and not store.is_seeded(kept[0].source)
-        new = store.insert_new(kept)
-        if first_run:  # seed silently so the first run doesn't spam Telegram
-            log.info("%s: first run, seeded %d jobs without notifying", t["name"], len(new))
-            continue
+        new = store.insert_new(kept)  # a newly added source sends all its current matches
         log.info("%s: fetched=%d kept=%d new=%d", t["name"], len(jobs), len(kept), len(new))
         notify(new)
         add_to_notion(new)

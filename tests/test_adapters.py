@@ -83,3 +83,29 @@ def test_pagewatch_layout_change_raises():
     import pytest
     with pytest.raises(ValueError):
         PageWatchAdapter.parse("<html>nothing here</html>", INOVA)
+
+
+def test_lever():
+    from scraper.adapters.lever import LeverAdapter
+    jobs = LeverAdapter.parse(json.loads(text("lever.json")), {"account": "x", "name": "Dijital Team"})
+    assert len(jobs) == 3 and all(j.url.startswith("https://jobs.lever.co/") for j in jobs)
+    assert all(len(j.posted_at) == 10 for j in jobs)
+
+
+def test_new_source_sends_current_matches(monkeypatch):
+    from scraper import __main__ as app
+    from scraper.adapters.lever import LeverAdapter
+    from scraper.store import Store
+
+    target = {"name": "Dijital Team", "platform": "lever", "account": "x"}
+    jobs = LeverAdapter.parse(json.loads(text("lever.json")), target)
+    store, sent = Store(":memory:"), []
+    monkeypatch.setattr(app.yaml, "safe_load", lambda *_: {"targets": [target]})
+    monkeypatch.setitem(app.ADAPTERS, "lever", type("A", (), {"fetch": lambda self, t: jobs})())
+    monkeypatch.setattr(app, "Store", lambda *_: store)
+    monkeypatch.setattr(app, "notify", sent.extend)
+    monkeypatch.setattr(app, "add_to_notion", lambda *_: None)
+    monkeypatch.setattr(app.time, "sleep", lambda *_: None)
+    app.main()
+    app.main()  # second run must not resend
+    assert sorted(j.title for j in sent) == ["DevOps Engineer", "Level 3 Azure Cloud Engineer"]

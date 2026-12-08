@@ -58,6 +58,9 @@ targets:
     section_end: Quick Links
     empty_text: No available positions
     skip_keyword_filter: true
+  - name: Dijital Team
+    platform: lever
+    account: dijital-team-pty-ltd
   - name: TA Associates portfolio
     platform: getro
     network_id: 4415
