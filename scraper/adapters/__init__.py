@@ -10,6 +10,7 @@ from .rooster import RoosterAdapter
 from .rootcode import RootcodeAdapter
 from .smartrecruiters import SmartRecruitersAdapter
 from .teamtailor import TeamtailorAdapter
+from .teamtailor_rss import TeamtailorRssAdapter
 from .workday import WorkdayAdapter
 
 ADAPTERS = {
@@ -26,4 +27,5 @@ ADAPTERS = {
     "lever": LeverAdapter(),
     "rootcode": RootcodeAdapter(),
     "nable": NableAdapter(),
+    "teamtailor_rss": TeamtailorRssAdapter(),
 }

@@ -107,6 +107,18 @@ def test_nable():
     assert all(j.url == f"https://www.n-able.biz/careers/#job-{j.external_id}" for j in jobs)
 
 
+def test_teamtailor_rss():
+    from scraper.adapters.teamtailor_rss import TeamtailorRssAdapter
+    xml = b"""<rss xmlns:tt="https://teamtailor.com/locations"><channel><item>
+      <title>AI Automation Developer</title>
+      <pubDate>Tue, 08 Dec 2026 01:13:32 +0800</pubDate>
+      <link>https://careers.example.com/jobs/123-ai-automation-developer</link>
+      <tt:locations><tt:location><tt:city>Colombo</tt:city><tt:country>Sri Lanka</tt:country></tt:location></tt:locations>
+    </item></channel></rss>"""
+    [job] = TeamtailorRssAdapter.parse(xml, {"domain": "careers.example.com", "name": "X"})
+    assert (job.external_id, job.location, job.posted_at) == ("123", "Colombo, Sri Lanka", "2026-12-08")
+
+
 def test_new_source_sends_current_matches(monkeypatch):
     from scraper import __main__ as app
     from scraper.adapters.lever import LeverAdapter
