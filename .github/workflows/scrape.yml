@@ -1,8 +1,8 @@
 # .github/workflows/scrape.yml
 name: scrape
 on:
-  schedule:
-    - cron: "17 */1 * * *"   # every hour at :17 UTC (off the busy top of the hour)
+  # schedule:
+  #   - cron: "17 */1 * * *"   # every hour at :17 UTC (off the busy top of the hour)
   workflow_dispatch:          # adds a "Run" button for testing
 permissions:
   contents: write
