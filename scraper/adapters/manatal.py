@@ -12,10 +12,17 @@ LOC = re.compile(r'fa-map-marker-alt[^>]*></i>\s*(?P<loc>[^<]*)')
 
 
 class ManatalAdapter:
-    """careers-page.com/<slug> server-rendered HTML. target: slug, name."""
+    """careers-page.com/<slug> server-rendered HTML. target: slug, name, all_pages (default: first page only)."""
 
     def fetch(self, target: dict) -> list[Job]:
-        return self.parse(get(f"https://www.careers-page.com/{target['slug']}").text, target)
+        jobs, page = {}, 1
+        while True:
+            html = get(f"https://www.careers-page.com/{target['slug']}", params={"page": page}).text
+            found = {j.external_id: j for j in self.parse(html, target) if j.external_id not in jobs}
+            jobs.update(found)
+            page += 1
+            if not target.get("all_pages") or not found or not re.search(rf"[?&]page={page}\b", html):
+                return list(jobs.values())
 
     @staticmethod
     def parse(html: str, target: dict) -> list[Job]:

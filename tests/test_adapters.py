@@ -119,6 +119,18 @@ def test_teamtailor_rss():
     assert (job.external_id, job.location, job.posted_at) == ("123", "Colombo, Sri Lanka", "2026-12-08")
 
 
+def test_manatal_reads_every_page(monkeypatch):
+    from types import SimpleNamespace
+    from scraper.adapters import manatal
+
+    card = '<li><a href="/x/job/{0}"><h5>Job {0}</h5></a></li>'
+    pages = {1: card.format("A") + '<a href="?page=2">2</a>', 2: card.format("B") + '<a href="?page=1">1</a>'}
+    monkeypatch.setattr(manatal, "get", lambda url, params: SimpleNamespace(text=pages[params["page"]]))
+    ids = lambda **opts: [j.external_id for j in ManatalAdapter().fetch({"slug": "x", **opts})]
+    assert ids(all_pages=True) == ["A", "B"]
+    assert ids() == ["A"]
+
+
 def test_new_source_sends_current_matches(monkeypatch):
     from scraper import __main__ as app
     from scraper.adapters.lever import LeverAdapter

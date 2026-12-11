@@ -70,6 +70,11 @@ targets:
     platform: teamtailor_rss
     domain: careers.bemagentiq.com
     location_include: 'sri lanka'    # most of its openings are in the Philippines
+  - name: Axonect
+    platform: manatal
+    slug: axonect
+    all_pages: true
+    location_include: 'sri lanka'    # also hires in Malaysia, Indonesia and Africa
   - name: TA Associates portfolio
     platform: getro
     network_id: 4415
