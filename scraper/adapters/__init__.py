@@ -1,3 +1,4 @@
+from .dejobs import DejobsAdapter
 from .getro import GetroAdapter
 from .greenhouse import GreenhouseAdapter
 from .lever import LeverAdapter
@@ -27,5 +28,6 @@ ADAPTERS = {
     "lever": LeverAdapter(),
     "rootcode": RootcodeAdapter(),
     "nable": NableAdapter(),
+    "dejobs": DejobsAdapter(),
     "teamtailor_rss": TeamtailorRssAdapter(),
 }

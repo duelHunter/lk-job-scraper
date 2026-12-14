@@ -131,6 +131,16 @@ def test_manatal_reads_every_page(monkeypatch):
     assert ids() == ["A"]
 
 
+def test_dejobs():
+    from scraper.adapters.dejobs import DejobsAdapter
+    xml = b"""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>https://x.jobs/colombo-lka/software-engineer-iii/AB12/job/</loc></url>
+      <url><loc>https://x.jobs/noida-ind/software-engineer/CD34/job/</loc></url>
+    </urlset>"""
+    [job] = DejobsAdapter.parse(xml, {"domain": "x.jobs", "country": "lka", "name": "X"})
+    assert (job.title, job.location, job.external_id) == ("Software Engineer III", "Colombo, LKA", "AB12")
+
+
 def test_new_source_sends_current_matches(monkeypatch):
     from scraper import __main__ as app
     from scraper.adapters.lever import LeverAdapter
