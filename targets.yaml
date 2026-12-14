@@ -79,6 +79,10 @@ targets:
     platform: dejobs
     domain: pearson.jobs
     country: lka              # Colombo and Sri Lanka remote roles
+  - name: Variosystems
+    platform: smartrecruiters
+    company_id: VariosystemsAG
+    country: lk
   - name: TA Associates portfolio
     platform: getro
     network_id: 4415
