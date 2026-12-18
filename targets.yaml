@@ -83,6 +83,9 @@ targets:
     platform: smartrecruiters
     company_id: VariosystemsAG
     country: lk
+  - name: XpressJobs
+    platform: xpress          
+    sectors: [30, 139]        # IT software/internet, IT hardware/networks
   - name: TA Associates portfolio
     platform: getro
     network_id: 4415

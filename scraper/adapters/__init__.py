@@ -13,6 +13,7 @@ from .smartrecruiters import SmartRecruitersAdapter
 from .teamtailor import TeamtailorAdapter
 from .teamtailor_rss import TeamtailorRssAdapter
 from .workday import WorkdayAdapter
+from .xpress import XpressAdapter
 
 ADAPTERS = {
     "smartrecruiters": SmartRecruitersAdapter(),
@@ -28,6 +29,7 @@ ADAPTERS = {
     "lever": LeverAdapter(),
     "rootcode": RootcodeAdapter(),
     "nable": NableAdapter(),
+    "xpress": XpressAdapter(),
     "dejobs": DejobsAdapter(),
     "teamtailor_rss": TeamtailorRssAdapter(),
 }

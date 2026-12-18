@@ -141,6 +141,22 @@ def test_dejobs():
     assert (job.title, job.location, job.external_id) == ("Software Engineer III", "Colombo, LKA", "AB12")
 
 
+def test_xpress_reads_every_page(monkeypatch):
+    from types import SimpleNamespace
+    from scraper.adapters import xpress
+
+    def fake_get(url, params):
+        ids = range(100) if params["page"] == 1 else range(100, 120)
+        data = [{"jobId": i, "jobTitle": " DevOps ", "recordCount": 120} for i in ids]
+        return SimpleNamespace(json=lambda: data)
+
+    monkeypatch.setattr(xpress, "get", fake_get)
+    monkeypatch.setattr(xpress.time, "sleep", lambda s: None)
+    jobs = xpress.XpressAdapter().fetch({"sectors": [30]})
+    assert len(jobs) == 120 and jobs[0].title == "DevOps"
+    assert jobs[0].url == "https://xpress.jobs/jobs/view/0"
+
+
 def test_new_source_sends_current_matches(monkeypatch):
     from scraper import __main__ as app
     from scraper.adapters.lever import LeverAdapter
