@@ -157,6 +157,19 @@ def test_xpress_reads_every_page(monkeypatch):
     assert jobs[0].url == "https://xpress.jobs/jobs/view/0"
 
 
+def test_singer():
+    from scraper.adapters.singer import SingerAdapter
+    html = """<section id="vacancies"><ul>
+      <li class="vacancy" data-location="Colombo, Sri Lanka"><h3 class="vacancy__title"> DevOps Engineer </h3>
+        <a class="btn btn--primary" href="https://star.ai.singersl.lk/apply/DEVOPS-ENG-ABC123">Apply</a></li>
+      <li class="vacancy" data-location="Kandy"><h3 class="vacancy__title">Cashier</h3>
+        <a class="btn btn--primary" href="https://star.ai.singersl.lk/apply/CASHIER-XYZ789">Apply</a></li>
+    </ul></section>"""
+    jobs = SingerAdapter.parse(html, {"name": "Singer Sri Lanka"})
+    assert [(j.external_id, j.title, j.location) for j in jobs] == [
+        ("DEVOPS-ENG-ABC123", "DevOps Engineer", "Colombo, Sri Lanka"), ("CASHIER-XYZ789", "Cashier", "Kandy")]
+
+
 def test_new_source_sends_current_matches(monkeypatch):
     from scraper import __main__ as app
     from scraper.adapters.lever import LeverAdapter

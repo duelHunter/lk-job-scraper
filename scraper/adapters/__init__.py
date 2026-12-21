@@ -9,6 +9,7 @@ from .pagewatch import PageWatchAdapter
 from .remotive import RemotiveAdapter
 from .rooster import RoosterAdapter
 from .rootcode import RootcodeAdapter
+from .singer import SingerAdapter
 from .smartrecruiters import SmartRecruitersAdapter
 from .teamtailor import TeamtailorAdapter
 from .teamtailor_rss import TeamtailorRssAdapter
@@ -29,6 +30,7 @@ ADAPTERS = {
     "lever": LeverAdapter(),
     "rootcode": RootcodeAdapter(),
     "nable": NableAdapter(),
+    "singer": SingerAdapter(),
     "xpress": XpressAdapter(),
     "dejobs": DejobsAdapter(),
     "teamtailor_rss": TeamtailorRssAdapter(),
